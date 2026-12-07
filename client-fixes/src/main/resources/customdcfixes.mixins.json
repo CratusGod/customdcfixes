@@ -9,7 +9,8 @@
     "WOMAnimationsMixin"
   ],
   "client": [
-    "CloudChestScreenMixin"
+    "CloudChestScreenMixin",
+    "StorageContainerMenuBaseMixin"
   ],
   "injectors": {
     "defaultRequire": 1

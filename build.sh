@@ -20,6 +20,7 @@ CP_JARS=(
   "$LIBS_DIR/org/lwjgl/lwjgl-glfw/3.2.2/lwjgl-glfw-3.2.2.jar"
   "$LIBS_DIR/com/mojang/brigadier/1.0.18/brigadier-1.0.18.jar"
   "$MODS_DIR/cloudstorage-1.1.0-1.18.2.jar"
+  "$MODS_DIR/sophisticatedcore-1.18.2-0.6.4.604.jar"
   "$MODS_DIR/epicfight-forge-18.5.26-1.18.2-.jar"
   "$MODS_DIR/WeaponsOfMiracles-18.1.7.38.jar"
 )
@@ -50,5 +51,5 @@ build_module() {
   echo "Built dist/$jar_name"
 }
 
-build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.0.jar"
+build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.1.jar"
 build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "cloudstorage-serverfix-1.0.0.jar"

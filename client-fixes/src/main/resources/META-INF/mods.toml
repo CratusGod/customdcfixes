@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="customdcfixes"
-version="1.2.0"
+version="1.2.1"
 displayName="Custom DC Fixes"
 displayTest="IGNORE_ALL_VERSION"
-description='''Client-side crash and UI fixes: Epic Fight Steel Whirlwind null charge data; Weapons of Miracles animations cast to Player when a mob plays them; Cloud Storage scrollbar release/drag fix.'''
+description='''Client-side crash and UI fixes: Epic Fight Steel Whirlwind null charge data; Weapons of Miracles animations cast to Player when a mob plays them; Cloud Storage scrollbar release/drag fix; Sophisticated Core memory/filter slot overlay guard.'''
 
 [[dependencies.customdcfixes]]
     modId="epicfight"
@@ -20,5 +20,12 @@ description='''Client-side crash and UI fixes: Epic Fight Steel Whirlwind null c
     modId="cloudstorage"
     mandatory=false
     versionRange="[1.1.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.customdcfixes]]
+    modId="sophisticatedcore"
+    mandatory=false
+    versionRange="[0.6,)"
     ordering="AFTER"
     side="CLIENT"

@@ -24,6 +24,9 @@ public class CustomDCFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".CloudChestScreenMixin")) {
             return LoadingModList.get().getModFileById("cloudstorage") != null;
         }
+        if (mixinClassName.endsWith(".StorageContainerMenuBaseMixin")) {
+            return LoadingModList.get().getModFileById("sophisticatedcore") != null;
+        }
         return true;
     }
 
