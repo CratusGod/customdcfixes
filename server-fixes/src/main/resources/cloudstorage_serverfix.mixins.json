@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cratusgod.cloudstorageserverfix.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "SlotAccessor",
+    "CloudChestMenuMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
