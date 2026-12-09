@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="cloudstorage_serverfix"
-version="1.0.0"
+version="1.0.1"
 displayName="Cloud Storage Server Fix"
 displayTest="IGNORE_ALL_VERSION"
-description='''Server-side fix for Cloud Storage: isolates search filtering per open CloudChestMenu so players sharing a Static Cloud Chest do not overwrite each other's view.'''
+description='''Server-side fix for Cloud Storage: isolates search filtering per open CloudChestMenu so players sharing a Static Cloud Chest do not overwrite each other's view, and guards server-side search tooltip lookups against client-only item tooltips.'''
 
 [[dependencies.cloudstorage_serverfix]]
     modId="cloudstorage"
