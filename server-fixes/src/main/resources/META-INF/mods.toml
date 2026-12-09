@@ -3,22 +3,29 @@ loaderVersion="[40,)"
 license="MIT"
 
 [[mods]]
-modId="cloudstorage_serverfix"
-version="1.0.2"
-displayName="Cloud Storage Server Fix"
+modId="customdcfixes_server"
+version="1.2.4"
+displayName="Custom DC Fixes (Server)"
 displayTest="IGNORE_ALL_VERSION"
-description='''Server-side fixes for Cloud Storage and Apotheosis: isolates CloudChestMenu search filtering, guards server-side search tooltip lookups, and makes Apotheosis reforging deterministic.'''
+description='''Server-side-only DawnCraft (1.18.2) fixes: isolates Cloud Storage Static Cloud Chest search and guards server tooltip crashes; makes Apotheosis reforging deterministic; backports Sophisticated Core's feeding-upgrade bowl fix.'''
 
-[[dependencies.cloudstorage_serverfix]]
+[[dependencies.customdcfixes_server]]
     modId="cloudstorage"
-    mandatory=true
+    mandatory=false
     versionRange="[1.1.0,)"
     ordering="AFTER"
     side="BOTH"
 
-[[dependencies.cloudstorage_serverfix]]
+[[dependencies.customdcfixes_server]]
     modId="apotheosis"
     mandatory=false
     versionRange="[5.8,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.customdcfixes_server]]
+    modId="sophisticatedcore"
+    mandatory=false
+    versionRange="[0.6.4,)"
     ordering="AFTER"
     side="BOTH"

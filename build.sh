@@ -54,4 +54,4 @@ build_module() {
 }
 
 build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.2.jar"
-build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "cloudstorage-serverfix-1.0.2.jar"
+build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "customdcfixes-server-1.2.4.jar"

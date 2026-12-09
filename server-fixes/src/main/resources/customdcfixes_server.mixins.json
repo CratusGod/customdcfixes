@@ -1,14 +1,15 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.cratusgod.cloudstorageserverfix.mixin",
-  "plugin": "com.cratusgod.cloudstorageserverfix.ServerFixesMixinPlugin",
+  "package": "com.cratusgod.customdcfixesserver.mixin",
+  "plugin": "com.cratusgod.customdcfixesserver.ServerFixesMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "SlotAccessor",
     "CloudChestMenuMixin",
     "LootRuleMixin",
-    "LootControllerMixin"
+    "LootControllerMixin",
+    "FeedingUpgradeWrapperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

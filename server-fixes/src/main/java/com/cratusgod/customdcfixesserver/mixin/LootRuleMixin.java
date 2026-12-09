@@ -1,4 +1,4 @@
-package com.cratusgod.cloudstorageserverfix.mixin;
+package com.cratusgod.customdcfixesserver.mixin;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -26,7 +26,7 @@ public abstract class LootRuleMixin {
         ),
         remap = false
     )
-    private Collection<Affix> cloudstorageServerFix$sortedAffixesByType(AffixType type) {
+    private Collection<Affix> customdcServer$sortedAffixesByType(AffixType type) {
         List<Affix> sorted = new ArrayList<>(AffixHelper.byType(type));
         sorted.sort(Comparator.comparing(a -> a.getId().toString()));
         return sorted;

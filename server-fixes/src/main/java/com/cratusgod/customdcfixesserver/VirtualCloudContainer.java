@@ -1,4 +1,4 @@
-package com.cratusgod.cloudstorageserverfix;
+package com.cratusgod.customdcfixesserver;
 
 import com.github.alexthe668.cloudstorage.inventory.CloudChestMenu;
 import com.github.alexthe668.cloudstorage.inventory.ItemSorting;

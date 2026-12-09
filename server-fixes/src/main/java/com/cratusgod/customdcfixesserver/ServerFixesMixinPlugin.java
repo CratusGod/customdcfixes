@@ -1,4 +1,4 @@
-package com.cratusgod.cloudstorageserverfix;
+package com.cratusgod.customdcfixesserver;
 
 import java.util.List;
 import java.util.Set;
@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
 /**
- * Loads optional Apotheosis reforging determinism mixins only when Apotheosis is present
- * and customdcfixes is not already loaded (avoiding duplicate-mixin conflicts in singleplayer).
+ * Gates optional mod-specific server mixins on target mod presence, and skips Apotheosis
+ * reforging mixins if customdcfixes is also installed (avoiding conflicts in singleplayer).
  */
 public class ServerFixesMixinPlugin implements IMixinConfigPlugin {
     @Override
@@ -22,9 +22,15 @@ public class ServerFixesMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith(".CloudChestMenuMixin") || mixinClassName.endsWith(".SlotAccessor")) {
+            return LoadingModList.get().getModFileById("cloudstorage") != null;
+        }
         if (mixinClassName.endsWith(".LootRuleMixin") || mixinClassName.endsWith(".LootControllerMixin")) {
             return LoadingModList.get().getModFileById("apotheosis") != null
                 && LoadingModList.get().getModFileById("customdcfixes") == null;
+        }
+        if (mixinClassName.endsWith(".FeedingUpgradeWrapperMixin")) {
+            return LoadingModList.get().getModFileById("sophisticatedcore") != null;
         }
         return true;
     }

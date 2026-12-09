@@ -1,4 +1,4 @@
-package com.cratusgod.cloudstorageserverfix.mixin;
+package com.cratusgod.customdcfixesserver.mixin;
 
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -19,7 +19,7 @@ public abstract class LootControllerMixin {
         at = @At(value = "NEW", target = "java/util/HashSet"),
         remap = false
     )
-    private static HashSet<Affix> cloudstorageServerFix$orderedAffixSet() {
+    private static HashSet<Affix> customdcServer$orderedAffixSet() {
         return new LinkedHashSet<>();
     }
 }

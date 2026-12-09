@@ -1,3 +1,3 @@
 Manifest-Version: 1.0
-MixinConfigs: cloudstorage_serverfix.mixins.json
+MixinConfigs: customdcfixes_server.mixins.json
 Created-By: 17.0.21.1 (Eclipse Adoptium)

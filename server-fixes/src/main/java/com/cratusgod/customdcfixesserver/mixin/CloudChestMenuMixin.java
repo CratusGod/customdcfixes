@@ -1,6 +1,6 @@
-package com.cratusgod.cloudstorageserverfix.mixin;
+package com.cratusgod.customdcfixesserver.mixin;
 
-import com.cratusgod.cloudstorageserverfix.VirtualCloudContainer;
+import com.cratusgod.customdcfixesserver.VirtualCloudContainer;
 import com.github.alexthe668.cloudstorage.inventory.CloudChestMenu;
 import com.github.alexthe668.cloudstorage.inventory.SlotCloudChest;
 import java.util.Comparator;
@@ -48,20 +48,20 @@ public abstract class CloudChestMenuMixin extends AbstractContainerMenu {
         at = @At("RETURN"),
         remap = false
     )
-    private void cloudstorageServerFix$wrapServerContainer(int id, Inventory playerInv, Container rawContainer, CallbackInfo ci) {
+    private void customdcServer$wrapServerContainer(int id, Inventory playerInv, Container rawContainer, CallbackInfo ci) {
         if (!playerInv.f_35978_.f_19853_.f_46443_ && !(this.container instanceof VirtualCloudContainer)) {
             VirtualCloudContainer wrapper = new VirtualCloudContainer(this.container);
             this.container = wrapper;
             for (Slot slot : this.f_38839_) {
                 if (slot instanceof SlotCloudChest) {
-                    ((SlotAccessor) slot).cloudstorageServerFix$setContainer(wrapper);
+                    ((SlotAccessor) slot).customdcServer$setContainer(wrapper);
                 }
             }
         }
     }
 
     @Inject(method = "search", at = @At("HEAD"), cancellable = true, remap = false)
-    private void cloudstorageServerFix$perMenuSearch(Player player, String query, CallbackInfo ci) {
+    private void customdcServer$perMenuSearch(Player player, String query, CallbackInfo ci) {
         if (!player.f_19853_.f_46443_ && this.container instanceof VirtualCloudContainer wrapper) {
             ci.cancel();
             String normalized = query == null ? "" : query.toLowerCase(Locale.ROOT);
@@ -76,7 +76,7 @@ public abstract class CloudChestMenuMixin extends AbstractContainerMenu {
     }
 
     @Inject(method = "sort", at = @At("HEAD"), remap = false)
-    private void cloudstorageServerFix$resetBeforeSort(Comparator<ItemStack> comparator, CallbackInfo ci) {
+    private void customdcServer$resetBeforeSort(Comparator<ItemStack> comparator, CallbackInfo ci) {
         if (this.container instanceof VirtualCloudContainer wrapper) {
             wrapper.resetOrder();
         }
@@ -94,7 +94,7 @@ public abstract class CloudChestMenuMixin extends AbstractContainerMenu {
         ),
         remap = false
     )
-    private static List<Component> cloudstorageServerFix$safeTooltipLines(
+    private static List<Component> customdcServer$safeTooltipLines(
         ItemStack stack,
         Player player,
         TooltipFlag flag
