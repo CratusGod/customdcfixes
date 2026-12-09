@@ -27,6 +27,13 @@ public class CustomDCFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".StorageContainerMenuBaseMixin")) {
             return LoadingModList.get().getModFileById("sophisticatedcore") != null;
         }
+        if (
+            mixinClassName.endsWith(".LootRuleMixin") ||
+            mixinClassName.endsWith(".LootControllerMixin") ||
+            mixinClassName.endsWith(".ReforgingScreenMixin")
+        ) {
+            return LoadingModList.get().getModFileById("apotheosis") != null;
+        }
         return true;
     }
 

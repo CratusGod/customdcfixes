@@ -4,14 +4,21 @@ license="MIT"
 
 [[mods]]
 modId="cloudstorage_serverfix"
-version="1.0.1"
+version="1.0.2"
 displayName="Cloud Storage Server Fix"
 displayTest="IGNORE_ALL_VERSION"
-description='''Server-side fix for Cloud Storage: isolates search filtering per open CloudChestMenu so players sharing a Static Cloud Chest do not overwrite each other's view, and guards server-side search tooltip lookups against client-only item tooltips.'''
+description='''Server-side fixes for Cloud Storage and Apotheosis: isolates CloudChestMenu search filtering, guards server-side search tooltip lookups, and makes Apotheosis reforging deterministic.'''
 
 [[dependencies.cloudstorage_serverfix]]
     modId="cloudstorage"
     mandatory=true
     versionRange="[1.1.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cloudstorage_serverfix]]
+    modId="apotheosis"
+    mandatory=false
+    versionRange="[5.8,)"
     ordering="AFTER"
     side="BOTH"
