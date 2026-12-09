@@ -10,12 +10,13 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import shadows.apotheosis.adventure.affix.Affix;
 import shadows.apotheosis.adventure.affix.AffixHelper;
 import shadows.apotheosis.adventure.affix.AffixType;
+import shadows.apotheosis.adventure.loot.LootRarity;
 
 /**
  * Ensures LootRule.execute iterates affixes in deterministic ID order so client previews
  * and server rolls select the exact same affixes from a shared seed.
  */
-@Mixin(targets = "shadows.apotheosis.adventure.loot.LootRarity$LootRule", remap = false)
+@Mixin(value = LootRarity.LootRule.class, remap = false)
 public abstract class LootRuleMixin {
     @Redirect(
         method = "execute",
@@ -25,7 +26,7 @@ public abstract class LootRuleMixin {
         ),
         remap = false
     )
-    private static Collection<Affix> customdcfixes$sortedAffixesByType(AffixType type) {
+    private Collection<Affix> customdcfixes$sortedAffixesByType(AffixType type) {
         List<Affix> sorted = new ArrayList<>(AffixHelper.byType(type));
         sorted.sort(Comparator.comparing(a -> a.getId().toString()));
         return sorted;
