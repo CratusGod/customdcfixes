@@ -30,7 +30,8 @@ public class CustomDCFixesMixinPlugin implements IMixinConfigPlugin {
         if (
             mixinClassName.endsWith(".LootRuleMixin") ||
             mixinClassName.endsWith(".LootControllerMixin") ||
-            mixinClassName.endsWith(".ReforgingScreenMixin")
+            mixinClassName.endsWith(".ReforgingScreenMixin") ||
+            mixinClassName.endsWith(".AbstractContainerScreenAccessor")
         ) {
             return LoadingModList.get().getModFileById("apotheosis") != null;
         }

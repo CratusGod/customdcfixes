@@ -53,5 +53,5 @@ build_module() {
   echo "Built dist/$jar_name"
 }
 
-build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.2.jar"
+build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.3.jar"
 build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "customdcfixes-server-1.2.4.jar"

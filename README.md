@@ -2,12 +2,12 @@
 
 Split into two jars so friends do not need to update their client to join your server:
 
-1. **`customdcfixes-1.2.2.jar` (`client-fixes/`)** — Client-side fixes bundle:
+1. **`customdcfixes-1.2.3.jar` (`client-fixes/`)** — Client-side fixes bundle:
    - `SteelWhirlwindSkillMixin`: guards null `CHARGING_POWER` in Epic Fight's `SteelWhirlwindSkill.getChargingPower`.
    - `WOMAnimationsMixin`: prevents Weapons of Miracles player-only animations from running on non-player entities.
    - `CloudChestScreenMixin`: overrides `mouseReleased` (`m_6348_`), guards `mouseDragged` (`m_7979_`) with GLFW mouse button state, and resets `scrolling` on close (`m_7379_`) so Cloud Storage's scrollbar stops latching onto clicks outside the GUI.
    - `StorageContainerMenuBaseMixin`: guards `getMemorizedStackInSlot` and `getSlotFilterItem` with `isStorageInventorySlot` so memorized/filtered slot overlays from slots hidden by Tank/Battery upgrades never render inside player inventory or upgrade slots.
-   - `LootRuleMixin` + `LootControllerMixin` + `ReforgingScreenMixin`: sorts Apotheosis affixes deterministically by ID, preserves insertion order via `LinkedHashSet`, and checks the synced server reforge seed in `ReforgingScreen.shouldRecompute` so Reforging Table previews match server rolls.
+   - `LootRuleMixin` + `LootControllerMixin` + `ReforgingScreenMixin` + `AbstractContainerScreenAccessor`: sorts Apotheosis affixes deterministically by ID, preserves insertion order via `LinkedHashSet`, and checks the synced server reforge seed in `ReforgingScreen.shouldRecompute` so Reforging Table previews match server rolls.
    - Registers `IExtensionPoint.DisplayTest.IGNORE_ALL_VERSION` so clients can still connect without matching versions.
 
 2. **`customdcfixes-server-1.2.4.jar` (`server-fixes/`)** — Server-side-only fixes bundle:
@@ -17,7 +17,7 @@ Split into two jars so friends do not need to update their client to join your s
    - Registers `IExtensionPoint.DisplayTest.IGNORE_ALL_VERSION` so players can join without installing this jar on their client.
 
 ## Installation
-- **Client (`mods/`):** replace older `customdcfixes-*.jar` with `customdcfixes-1.2.2.jar`.
+- **Client (`mods/`):** replace older `customdcfixes-*.jar` with `customdcfixes-1.2.3.jar`.
 - **Dedicated Server (`mods/`):** drop in `customdcfixes-server-1.2.4.jar` (remove older `cloudstorage-serverfix-*.jar` and `sbbowlfix-*.jar` if upgrading).
 - **Singleplayer:** if playing solo, you can place both jars in your client `mods/` folder.
 
@@ -27,4 +27,4 @@ Requires JDK 17 and Prism Launcher's DawnCraft 1.18.2 libraries/mods:
 ```bash
 ./build.sh
 ```
-Outputs go to `dist/customdcfixes-1.2.2.jar` and `dist/customdcfixes-server-1.2.4.jar`.
+Outputs go to `dist/customdcfixes-1.2.3.jar` and `dist/customdcfixes-server-1.2.4.jar`.
