@@ -32,6 +32,10 @@ public class ServerFixesMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.endsWith(".FeedingUpgradeWrapperMixin")) {
             return LoadingModList.get().getModFileById("sophisticatedcore") != null;
         }
+        if (mixinClassName.endsWith(".ConquerorHakiSkillMixin")) {
+            return LoadingModList.get().getModFileById("efmpirates") != null
+                && LoadingModList.get().getModFileById("epicfight") != null;
+        }
         return true;
     }
 

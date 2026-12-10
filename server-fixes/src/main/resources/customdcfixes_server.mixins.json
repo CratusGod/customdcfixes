@@ -9,7 +9,8 @@
     "CloudChestMenuMixin",
     "LootRuleMixin",
     "LootControllerMixin",
-    "FeedingUpgradeWrapperMixin"
+    "FeedingUpgradeWrapperMixin",
+    "ConquerorHakiSkillMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -23,6 +23,7 @@ CP_JARS=(
   "$MODS_DIR/sophisticatedcore-1.18.2-0.6.4.604.jar"
   "$MODS_DIR/epicfight-forge-18.5.26-1.18.2-.jar"
   "$MODS_DIR/WeaponsOfMiracles-18.1.7.38.jar"
+  "$MODS_DIR/EpicfightPirates-18.1.6.jar"
   "$MODS_DIR/Apotheosis-1.18.2-5.8.1.jar"
   "$MODS_DIR/Placebo-1.18.2-6.6.7.jar"
 )
@@ -54,4 +55,4 @@ build_module() {
 }
 
 build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.3.jar"
-build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "customdcfixes-server-1.2.4.jar"
+build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "customdcfixes-server-1.2.5.jar"

@@ -4,10 +4,10 @@ license="MIT"
 
 [[mods]]
 modId="customdcfixes_server"
-version="1.2.4"
+version="1.2.5"
 displayName="Custom DC Fixes (Server)"
 displayTest="IGNORE_ALL_VERSION"
-description='''Server-side-only DawnCraft (1.18.2) fixes: isolates Cloud Storage Static Cloud Chest search and guards server tooltip crashes; makes Apotheosis reforging deterministic; backports Sophisticated Core's feeding-upgrade bowl fix.'''
+description='''Server-side-only DawnCraft (1.18.2) fixes: isolates Cloud Storage Static Cloud Chest search and guards server tooltip crashes; makes Apotheosis reforging deterministic; backports Sophisticated Core's feeding-upgrade bowl fix; requires Battle Mode and a held weapon to trigger Conqueror's Haki.'''
 
 [[dependencies.customdcfixes_server]]
     modId="cloudstorage"
@@ -27,5 +27,19 @@ description='''Server-side-only DawnCraft (1.18.2) fixes: isolates Cloud Storage
     modId="sophisticatedcore"
     mandatory=false
     versionRange="[0.6.4,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.customdcfixes_server]]
+    modId="epicfight"
+    mandatory=false
+    versionRange="[18.3.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.customdcfixes_server]]
+    modId="efmpirates"
+    mandatory=false
+    versionRange="[18.1.6,)"
     ordering="AFTER"
     side="BOTH"
