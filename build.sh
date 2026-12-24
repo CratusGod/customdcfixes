@@ -26,6 +26,7 @@ CP_JARS=(
   "$MODS_DIR/EpicfightPirates-18.1.6.jar"
   "$MODS_DIR/Apotheosis-1.18.2-5.8.1.jar"
   "$MODS_DIR/Placebo-1.18.2-6.6.7.jar"
+  "$MODS_DIR/AgeingSpawners-1.18.2-1.2.4.jar"
 )
 
 for j in "${CP_JARS[@]}"; do
@@ -55,4 +56,4 @@ build_module() {
 }
 
 build_module "$ROOT_DIR/client-fixes" "$ROOT_DIR/build/client" "customdcfixes-1.2.3.jar"
-build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "customdcfixes-server-1.2.5.jar"
+build_module "$ROOT_DIR/server-fixes" "$ROOT_DIR/build/server" "customdcfixes-server-1.2.6.jar"

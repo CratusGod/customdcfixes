@@ -36,6 +36,10 @@ public class ServerFixesMixinPlugin implements IMixinConfigPlugin {
             return LoadingModList.get().getModFileById("efmpirates") != null
                 && LoadingModList.get().getModFileById("epicfight") != null;
         }
+        if (mixinClassName.endsWith(".AgeHandlerMixin")) {
+            return LoadingModList.get().getModFileById("ageingspawners") != null
+                && LoadingModList.get().getModFileById("apotheosis") != null;
+        }
         return true;
     }
 

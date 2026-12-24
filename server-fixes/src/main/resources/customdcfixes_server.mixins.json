@@ -10,7 +10,8 @@
     "LootRuleMixin",
     "LootControllerMixin",
     "FeedingUpgradeWrapperMixin",
-    "ConquerorHakiSkillMixin"
+    "ConquerorHakiSkillMixin",
+    "AgeHandlerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
